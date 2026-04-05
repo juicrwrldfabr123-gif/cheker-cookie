@@ -1,0 +1,9 @@
+{
+  "name": "immortal-cookie-checker",
+  "version": "1.0.0",
+  "description": "Professional Roblox Cookie Checker",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel deploy --prod"
+  }
+}

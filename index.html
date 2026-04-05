@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immortal CHK | Professional Roblox Cookie Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .accent-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+        }
+
+        .accent-gradient-bg {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading-pulse {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .cookie-text {
+            word-break: break-all;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 glass hidden md:flex flex-col fixed h-full z-10">
+            <div class="p-6 border-b border-slate-700/50">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-skull text-2xl text-indigo-400"></i>
+                    <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        IMMORTAL CHK
+                    </h1>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">Professional Cookie Checker</p>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="#" class="flex items-center p-3 rounded-lg bg-indigo-600/20 text-indigo-400 transition-all duration-300">
+                    <i class="fas fa-th-large mr-3"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center p-3 rounded-lg hover:bg-slate-800/50 transition-all duration-300 text-slate-300 hover:text-white">
+                    <i class="fas fa-cookie-bite mr-3"></i> Checker
+                </a>
+                <a href="#" class="flex items-center p-3 rounded-lg hover:bg-slate-800/50 transition-all duration-300 text-slate-300 hover:text-white">
+                    <i class="fas fa-chart-line mr-3"></i> Analytics
+                </a>
+                <a href="#" class="flex items-center p-3 rounded-lg hover:bg-slate-800/50 transition-all duration-300 text-slate-300 hover:text-white">
+                    <i class="fas fa-history mr-3"></i> History
+                </a>
+                <a href="#" class="flex items-center p-3 rounded-lg hover:bg-slate-800/50 transition-all duration-300 text-slate-300 hover:text-white">
+                    <i class="fas fa-cog mr-3"></i> Settings
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-700/50">
+                <div class="glass rounded-lg p-3 text-center">
+                    <i class="fas fa-shield-alt text-indigo-400 text-xl mb-2"></i>
+                    <p class="text-xs text-slate-400">Secure Checker v2.0</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col ml-0 md:ml-64 overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 glass flex items-center justify-between px-8 sticky top-0 z-10">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-bars md:hidden text-slate-400 cursor-pointer hover:text-white transition"></i>
+                    <span class="text-slate-400 hidden sm:inline">Welcome back,</span>
+                    <span class="text-white font-semibold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Administrator</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-slate-400 cursor-pointer hover:text-white transition"></i>
+                        <span class="absolute -top-1 -right-1 h-2 w-2 bg-red-500 rounded-full"></span>
+                    </div>
+                    <div class="h-8 w-8 rounded-full accent-gradient-bg flex items-center justify-center cursor-pointer hover:scale-110 transition">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <section class="flex-1 overflow-y-auto p-6 md:p-8">
+                
+                <!-- Checker Card -->
+                <div class="glass rounded-2xl p-6 mb-8 card-hover">
+                    <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                                Cookie Checker
+                            </h2>
+                            <p class="text-slate-400 text-sm mt-1">Check validity and fetch user data from Roblox cookies</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="clearTextarea()" class="px-3 py-1 rounded-lg bg-slate-700/50 hover:bg-slate-700 transition text-sm">
+                                <i class="fas fa-trash-alt mr-1"></i> Clear
+                            </button>
+                            <button onclick="loadExample()" class="px-3 py-1 rounded-lg bg-slate-700/50 hover:bg-slate-700 transition text-sm">
+                                <i class="fas fa-code mr-1"></i> Example
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <textarea 
+                        id="cookieInput"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-mono h-32 resize-none"
+                        placeholder="Paste your Roblox cookies here... (one per line)&#10;Example:&#10;_|WARNING:-DO-NOT-SHARE.....&#10;_|WARNING:-DO-NOT-SHARE....."></textarea>
+                    
+                    <div class="flex flex-wrap gap-4 mt-4">
+                        <button onclick="startChecker()" id="checkBtn" class="accent-gradient-bg hover:opacity-90 px-8 py-3 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-play mr-2"></i> START CHECKER
+                        </button>
+                        <button onclick="stopChecker()" id="stopBtn" class="bg-red-600/20 hover:bg-red-600/30 px-8 py-3 rounded-xl font-bold transition border border-red-500/50" style="display: none;">
+                            <i class="fas fa-stop mr-2"></i> STOP
+                        </button>
+                        <div id="progressInfo" class="flex items-center text-slate-400 text-sm"></div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-green-500 stat-card card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-sm uppercase tracking-wider">Valid Cookies</p>
+                                <h3 class="text-3xl font-bold text-green-400" id="validCount">0</h3>
+                            </div>
+                            <i class="fas fa-check-circle text-green-500 text-3xl opacity-50"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="glass p-6 rounded-2xl border-l-4 border-red-500 stat-card card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-sm uppercase tracking-wider">Invalid Cookies</p>
+                                <h3 class="text-3xl font-bold text-red-400" id="invalidCount">0</h3>
+                            </div>
+                            <i class="fas fa-times-circle text-red-500 text-3xl opacity-50"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="glass p-6 rounded-2xl border-l-4 border-yellow-500 stat-card card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-sm uppercase tracking-wider">With Robux</p>
+                                <h3 class="text-3xl font-bold text-yellow-400" id="robuxCount">0</h3>
+                            </div>
+                            <i class="fas fa-coins text-yellow-500 text-3xl opacity-50"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="glass p-6 rounded-2xl border-l-4 border-blue-500 stat-card card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-sm uppercase tracking-wider">Total Checked</p>
+                                <h3 class="text-3xl font-bold text-blue-400" id="totalCount">0</h3>
+                            </div>
+                            <i class="fas fa-chart-bar text-blue-500 text-3xl opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-semibold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                        Recent Results
+                    </h2>
+                    <button onclick="clearResults()" class="text-sm text-slate-400 hover:text-white transition">
+                        <i class="fas fa-trash-alt mr-1"></i> Clear All
+                    </button>
+                </div>
+                
+                <div id="resultsContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <div class="glass p-8 rounded-2xl text-center col-span-full">
+                        <i class="fas fa-cookie-bite text-5xl text-slate-600 mb-3"></i>
+                        <p class="text-slate-400">No results yet. Start checking cookies to see results here.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Configuração da API
+        const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+            ? 'http://localhost:3000/api/check-cookie'
+            : '/api/check-cookie';
+        
+        let isChecking = false;
+        let currentCookies = [];
+        let stats = {
+            valid: 0,
+            invalid: 0,
+            robux: 0,
+            total: 0
+        };
+
+        // Update stats display
+        function updateStats() {
+            document.getElementById('validCount').textContent = stats.valid;
+            document.getElementById('invalidCount').textContent = stats.invalid;
+            document.getElementById('robuxCount').textContent = stats.robux;
+            document.getElementById('totalCount').textContent = stats.total;
+        }
+
+        // Clear textarea
+        function clearTextarea() {
+            document.getElementById('cookieInput').value = '';
+        }
+
+        // Load example cookies
+        function loadExample() {
+            document.getElementById('cookieInput').value = '_|WARNING:-DO-NOT-SHARE-THIS-IS-AN-EXAMPLE-COOKIE-FOR-TESTING\n_|WARNING:-DO-NOT-SHARE-ANOTHER-EXAMPLE-COOKIE-HERE';
+        }
+
+        // Clear results
+        function clearResults() {
+            document.getElementById('resultsContainer').innerHTML = `
+                <div class="glass p-8 rounded-2xl text-center col-span-full">
+                    <i class="fas fa-cookie-bite text-5xl text-slate-600 mb-3"></i>
+                    <p class="text-slate-400">No results yet. Start checking cookies to see results here.</p>
+                </div>
+            `;
+        }
+
+        // Add result to display
+        function addResult(cookie, userData, isValid) {
+            const container = document.getElementById('resultsContainer');
+            const emptyState = container.querySelector('.col-span-full');
+            if (emptyState && emptyState.innerHTML.includes('No results yet')) {
+                container.innerHTML = '';
+            }
+
+            const resultCard = document.createElement('div');
+            resultCard.className = 'glass p-5 rounded-2xl card-hover fade-in';
+            
+            if (isValid && userData) {
+                resultCard.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="relative flex-shrink-0">
+                            <img src="${userData.avatarUrl}" 
+                                 alt="Avatar" 
+                                 class="w-16 h-16 rounded-full bg-slate-800 border-2 border-green-500 object-cover"
+                                 onerror="this.src='https://www.roblox.com/headshot-thumbnail/image?userId=${userData.id}&width=150&height=150&format=png'">
+                            <span class="absolute bottom-0 right-0 h-4 w-4 bg-green-500 border-2 border-slate-900 rounded-full"></span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start flex-wrap gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="text-lg font-bold text-white truncate">${userData.name || 'Unknown User'}</h4>
+                                    <p class="text-xs text-slate-400">ID: ${userData.id || 'N/A'}</p>
+                                </div>
+                                <div class="flex gap-2 flex-shrink-0">
+                                    ${userData.hasPremium ? '<span class="bg-indigo-500/20 text-indigo-400 text-xs font-bold px-2 py-1 rounded">PREMIUM</span>' : ''}
+                                    <span class="bg-green-500/20 text-green-400 text-xs font-bold px-2 py-1 rounded">VALID</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mt-3">
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase">Robux</p>
+                                    <p class="text-sm font-semibold text-green-400">${userData.robux || 0} R$</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase">2FA Status</p>
+                                    <p class="text-sm font-semibold ${userData.has2FA ? 'text-yellow-400' : 'text-green-400'}">${userData.has2FA ? 'ACTIVE' : 'OFF'}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase">Account Age</p>
+                                    <p class="text-sm font-semibold text-blue-400">${userData.accountAge || 'N/A'} days</p>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <p class="text-xs text-slate-500 cookie-text">Cookie: ${cookie.substring(0, 40)}...</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultCard.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="relative flex-shrink-0">
+                            <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center border-2 border-red-500">
+                                <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start">
+                                <div class="min-w-0">
+                                    <h4 class="text-lg font-bold text-white">Invalid Cookie</h4>
+                                    <p class="text-xs text-slate-400 font-mono cookie-text">${cookie.substring(0, 60)}...</p>
+                                </div>
+                                <span class="bg-red-500/20 text-red-400 text-xs font-bold px-2 py-1 rounded flex-shrink-0">INVALID</span>
+                            </div>
+                            <div class="mt-2 text-xs text-slate-500">
+                                <i class="fas fa-info-circle mr-1"></i> Cookie expired or invalid format
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.insertBefore(resultCard, container.firstChild);
+        }
+
+        // Check single cookie via API
+        async function checkCookie(cookie) {
+            try {
+                // Limpar o cookie (remover espaços e quebras de linha)
+                let cleanCookie = cookie.trim();
+                
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ cookie: cleanCookie })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                return data;
+                
+            } catch (error) {
+                console.error('Error checking cookie:', error);
+                return { isValid: false, error: error.message };
+            }
+        }
+
+        // Start checking cookies
+        async function startChecker() {
+            const cookieText = document.getElementById('cookieInput').value;
+            if (!cookieText.trim()) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Please paste some cookies to check.',
+                    icon: 'error',
+                    background: '#1e293b',
+                    color: '#fff',
+                    confirmButtonColor: '#6366f1'
+                });
+                return;
+            }
+
+            currentCookies = cookieText.split('\n').filter(c => c.trim().length > 0);
+            
+            if (currentCookies.length === 0) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'No valid cookies found.',
+                    icon: 'error',
+                    background: '#1e293b',
+                    color: '#fff',
+                    confirmButtonColor: '#6366f1'
+                });
+                return;
+            }
+
+            isChecking = true;
+            stats = { valid: 0, invalid: 0, robux: 0, total: 0 };
+            updateStats();
+            clearResults();
+            
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'inline-flex';
+            document.getElementById('progressInfo').innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i>Checking cookies... 0/${currentCookies.length}`;
+
+            for (let i = 0; i < currentCookies.length; i++) {
+                if (!isChecking) break;
+                
+                const cookie = currentCookies[i].trim();
+                if (!cookie) continue;
+                
+                document.getElementById('progressInfo').innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i>Checking cookies... ${i+1}/${currentCookies.length}`;
+                
+                const result = await checkCookie(cookie);
+                stats.total++;
+                
+                if (result.isValid && result.userData) {
+                    stats.valid++;
+                    if (result.userData.robux > 0) {
+                        stats.robux++;
+                    }
+                    addResult(cookie, result.userData, true);
+                } else {
+                    stats.invalid++;
+                    addResult(cookie, null, false);
+                }
+                
+                updateStats();
+                
+                // Add delay to avoid rate limiting
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            
+            stopChecker();
+            
+            Swal.fire({
+                title: 'Completed!',
+                text: `Checked ${stats.total} cookies. Valid: ${stats.valid}, Invalid: ${stats.invalid}`,
+                icon: 'success',
+                background: '#1e293b',
+                color: '#fff',
+                confirmButtonColor: '#6366f1'
+            });
+        }
+
+        // Stop checking
+        function stopChecker() {
+            isChecking = false;
+            document.getElementById('checkBtn').style.display = 'inline-flex';
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('progressInfo').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
